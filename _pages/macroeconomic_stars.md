@@ -10,14 +10,20 @@ nav_order: 4 # last in the menu, after Data
 ---
 
 <style>
-  /* the dashboard is wider than the site's text column: centred on the page, up to 1120px (the dashboard's own width) */
   .stars-frame {
     display: block;
-    width: min(1120px, calc(100vw - 32px));
+    width: 100%;
     height: 1600px;
-    margin-left: 50%;
-    transform: translateX(-50%);
     border: 0;
+  }
+
+  /* wide screens: the dashboard breaks out of the site's text column, centred, at its own width (1120px) */
+  @media (min-width: 1160px) {
+    .stars-frame {
+      width: 1120px;
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
   }
 </style>
 
