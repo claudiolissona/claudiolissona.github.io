@@ -26,7 +26,7 @@ nav_order: 4 # last in the menu, after Data
     const frame = document.getElementById("stars-frame");
     const sendTheme = () => frame.contentWindow.postMessage({ stars: "theme", theme: document.documentElement.getAttribute("data-theme"), bg: getComputedStyle(document.body).backgroundColor }, "https://claudiolissona.github.io");
     window.addEventListener("message", (e) => {
-      if (e.source !== frame.contentWindow || !e.data || e.data.stars !== "height") return;
+      if (e.origin !== location.origin || !e.data || e.data.stars !== "height") return;   // Safari reports the wrong e.source, so check the origin
       frame.style.height = e.data.h + 2 + "px";                // the whole dashboard, so the frame never scrolls
     });
     frame.addEventListener("load", sendTheme);
